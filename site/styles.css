@@ -838,6 +838,36 @@ h1, h2, h3, p { margin: 0; }
   font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
 }
 
+.debate__ask {
+  margin-top: 14px;
+  color: var(--cream);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+}
+
+.debate__fine {
+  max-width: 62ch;
+  margin-top: 18px;
+  color: var(--cream-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.debate__more {
+  margin-top: 10px;
+  color: var(--cream-muted);
+  font-size: 0.9375rem;
+}
+
+.debate__more a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.debate__more a:hover { color: var(--orange-text); }
+
 /* ---------- Join the huddle (live social posts) ---------- */
 .huddle {
   background: var(--cream);
