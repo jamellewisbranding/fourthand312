@@ -535,6 +535,61 @@ h1, h2, h3, p { margin: 0; }
   .story { gap: 4px 28px; padding: 30px 0 32px; }
 }
 
+/* ---------- Blog teaser (newest post) ---------- */
+.blogteaser {
+  background: var(--navy-deep);
+  border-top: 4px solid var(--orange);
+  padding-block: clamp(44px, 7vw, 80px);
+}
+.blogteaser__inner {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+.blogteaser__title {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.blogteaser__text {
+  max-width: 48ch;
+  margin: 16px 0 24px;
+  color: var(--cream-muted);
+}
+.blogteaser__board {
+  display: grid;
+  gap: 4px;
+  max-width: 380px;
+}
+.blogteaser__team {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: var(--navy);
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.blogteaser__team span { font-size: 1.75rem; }
+.blogteaser__team b { font-size: 3.25rem; line-height: 1; color: var(--orange-text); font-variant-numeric: tabular-nums; }
+.blogteaser__team--jax b { color: var(--cream-muted); }
+.blogteaser__label {
+  color: var(--cream-muted);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@media (min-width: 860px) {
+  .blogteaser__inner { grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; }
+}
+
 /* ---------- Email signup ---------- */
 .signup {
   background-color: var(--navy);
