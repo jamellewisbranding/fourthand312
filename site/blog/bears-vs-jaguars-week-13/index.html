@@ -64,25 +64,32 @@
           <p class="post-hero__byline">By Jamel Lewis <span class="post-hero__dot" aria-hidden="true"></span> <time datetime="2026-12-01">Dec. 1, 2026</time></p>
 
           <section class="call" aria-labelledby="call-title">
-            <h2 class="call__title" id="call-title">My Week 13 score prediction</h2>
+            <h2 class="call__title" id="call-title">Week 13 matchup</h2>
             <ol class="call__board" role="list">
               <li class="call__team call__team--chi">
                 <span class="call__name">Bears</span>
-                <span class="call__record">9-2</span>
-                <span class="call__score">27</span>
+                <span class="call__record"><span class="sr-only">Record </span>9-2</span>
               </li>
               <li class="call__team call__team--jax">
                 <span class="call__name">Jaguars</span>
-                <span class="call__record">8-3</span>
-                <span class="call__score">23</span>
+                <span class="call__record"><span class="sr-only">Record </span>8-3</span>
               </li>
             </ol>
+            <!-- Countdown to kickoff (noon CT = 18:00 UTC). blog.js shows it and hides it again once the game starts. -->
+            <div class="countdown" data-countdown="2026-12-06T18:00:00Z" hidden>
+              <p class="countdown__label">Kickoff in</p>
+              <p class="countdown__time" data-countdown-text></p>
+            </div>
             <dl class="call__details">
               <div><dt>Date</dt><dd><time datetime="2026-12-06">Sun., Dec. 6</time></dd></div>
               <div><dt>Kickoff</dt><dd>Noon CT</dd></div>
               <div><dt>TV</dt><dd>FOX</dd></div>
               <div><dt>Stadium</dt><dd>Soldier Field</dd></div>
             </dl>
+            <div class="pick">
+              <p class="pick__label">My call</p>
+              <p class="pick__score">Bears 27, Jaguars 23</p>
+            </div>
             <div class="confidence">
               <p class="confidence__label" id="confidence-label">My confidence</p>
               <div class="confidence__bar" role="img" aria-labelledby="confidence-label" aria-describedby="confidence-text">
@@ -214,26 +221,26 @@
             <p class="post-note">Tap a quarter to see my projected score at that point, or play it straight through.</p>
             <div class="script" data-script>
               <div class="script__board" aria-live="polite">
-                <p class="script__q" data-q-label>Final</p>
+                <p class="script__q" data-q-label>My projected final</p>
                 <div class="script__teams">
                   <p class="script__team script__team--chi"><span>CHI</span> <b data-score="chi">27</b></p>
                   <p class="script__team script__team--jax"><span>JAX</span> <b data-score="jax">23</b></p>
                 </div>
               </div>
               <ol class="script__list" role="list">
-                <li class="script__item" data-chi="7" data-jax="10" data-label="End of Q1">
+                <li class="script__item" data-chi="7" data-jax="10" data-label="My projection: end of Q1">
                   <button class="script__btn" type="button" aria-pressed="false"><span class="script__qtag">Q1</span><span class="script__mini">7-10</span></button>
                   <p class="script__text">Jacksonville comes out sharp. Chicago takes a minute to settle in.</p>
                 </li>
-                <li class="script__item" data-chi="14" data-jax="13" data-label="Halftime">
+                <li class="script__item" data-chi="14" data-jax="13" data-label="My projection: halftime">
                   <button class="script__btn" type="button" aria-pressed="false"><span class="script__qtag">Q2</span><span class="script__mini">14-13</span></button>
                   <p class="script__text">Ben Johnson adjusts. The Bears’ front starts causing problems.</p>
                 </li>
-                <li class="script__item" data-chi="17" data-jax="20" data-label="End of Q3">
+                <li class="script__item" data-chi="17" data-jax="20" data-label="My projection: end of Q3">
                   <button class="script__btn" type="button" aria-pressed="false"><span class="script__qtag">Q3</span><span class="script__mini">17-20</span></button>
                   <p class="script__text">Lawrence puts together a strong drive. Jacksonville takes the lead back.</p>
                 </li>
-                <li class="script__item is-active" data-chi="27" data-jax="23" data-label="Final">
+                <li class="script__item is-active" data-chi="27" data-jax="23" data-label="My projected final">
                   <button class="script__btn" type="button" aria-pressed="true"><span class="script__qtag">Q4</span><span class="script__mini">27-23</span></button>
                   <p class="script__text">Caleb leads a touchdown drive, and the defense closes it out.</p>
                 </li>

@@ -3,7 +3,8 @@
    score picker stays hidden.
    1. Players to watch: Bears / Jaguars tabs.
    2. Game script: tap a quarter to update the scoreboard, or play it through.
-   3. Your call: pick a final score and copy it for Facebook. */
+   3. Your call: pick a final score and copy it for Facebook.
+   4. Countdown: time left until kickoff. Hidden once the game starts. */
 (function () {
   "use strict";
 
@@ -162,4 +163,34 @@
 
     render();
   }
+
+  /* 4. Countdown to kickoff */
+  document.querySelectorAll("[data-countdown]").forEach(function (box) {
+    var kickoff = Date.parse(box.getAttribute("data-countdown"));
+    var out = box.querySelector("[data-countdown-text]");
+    if (isNaN(kickoff) || !out) return;
+
+    function unit(n, one, many) {
+      return "<span><b>" + n + "</b><small>" + (n === 1 ? one : many) + "</small></span>";
+    }
+
+    function tick() {
+      var left = kickoff - Date.now();
+      if (left <= 0) {
+        box.hidden = true;
+        return false;
+      }
+      var mins = Math.floor(left / 60000);
+      var d = Math.floor(mins / 1440);
+      var h = Math.floor((mins % 1440) / 60);
+      var m = mins % 60;
+      out.innerHTML = (d > 0 ? unit(d, "day", "days") : "") + unit(h, "hr", "hrs") + unit(m, "min", "min");
+      box.hidden = false;
+      return true;
+    }
+
+    if (tick()) {
+      var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 30000);
+    }
+  });
 })();
