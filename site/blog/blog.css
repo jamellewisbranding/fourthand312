@@ -129,12 +129,14 @@
 }
 .call__team {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
-  padding: 10px 16px;
+  padding: 12px 16px;
   background: var(--navy-deep);
+  border-left: 6px solid var(--orange);
 }
+.call__team--jax { border-left-color: var(--teal); }
 .call__name {
   font-family: var(--display);
   font-weight: 900;
@@ -145,19 +147,71 @@
 .call__record {
   color: var(--cream-muted);
   font-weight: 600;
-  font-size: 0.9375rem;
-}
-.call__score {
-  min-width: 2ch;
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
-  line-height: 1;
-  text-align: right;
+  font-size: 1.0625rem;
   font-variant-numeric: tabular-nums;
 }
-.call__team--chi .call__score { color: var(--orange-text); }
-.call__team--jax .call__score { color: var(--cream-muted); }
+
+/* Countdown to kickoff: makes it obvious the game hasn't been played. */
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 16px;
+}
+.countdown__label {
+  color: var(--cream-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.countdown__time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.countdown__time b {
+  color: var(--orange-text);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.countdown__time small {
+  margin-left: 4px;
+  color: var(--cream-muted);
+  font-size: 0.55em;
+  font-weight: 800;
+}
+
+/* My call: a penciled-in pick, not a scoreboard. */
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 2px dashed rgba(232, 114, 63, 0.7);
+}
+.pick__label {
+  color: var(--orange-text);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pick__score {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
 
 .call__details {
   display: grid;
@@ -465,10 +519,11 @@
 /* How I see it: game script */
 .script { margin-top: 20px; }
 .script__board {
-  padding: 18px 20px 20px;
+  padding: 24px 24px 24px;
   background: var(--navy-deep);
   color: var(--cream);
-  border-top: 4px solid var(--orange);
+  outline: 2px dashed rgba(232, 114, 63, 0.7);
+  outline-offset: -8px;
 }
 .script__q {
   color: var(--orange-text);
@@ -810,8 +865,8 @@ button.btn { border: 0; background: transparent; cursor: pointer; }
 .post-card__call {
   justify-self: start;
   padding: 4px 12px;
-  background: var(--navy);
-  color: var(--cream);
+  border: 2px dashed var(--orange-deep);
+  color: var(--navy-text);
   font-family: var(--display);
   font-weight: 900;
   font-size: 1.125rem;
