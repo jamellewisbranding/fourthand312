@@ -872,6 +872,61 @@ h1, h2, h3, p { margin: 0; }
   .breakdown__cols { grid-template-columns: 1fr 1fr; gap: 64px; }
 }
 
+/* ---------- Blog teaser (newest post) ---------- */
+.blogteaser {
+  background: var(--navy-deep);
+  border-top: 4px solid var(--orange);
+  padding-block: clamp(44px, 7vw, 80px);
+}
+.blogteaser__inner {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+.blogteaser__title {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.blogteaser__text {
+  max-width: 48ch;
+  margin: 16px 0 24px;
+  color: var(--cream-muted);
+}
+.blogteaser__board {
+  display: grid;
+  gap: 4px;
+  max-width: 380px;
+}
+.blogteaser__team {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: var(--navy);
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.blogteaser__team span { font-size: 1.75rem; }
+.blogteaser__team b { font-size: 3.25rem; line-height: 1; color: var(--orange-text); font-variant-numeric: tabular-nums; }
+.blogteaser__team--jax b { color: var(--cream-muted); }
+.blogteaser__label {
+  color: var(--cream-muted);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@media (min-width: 860px) {
+  .blogteaser__inner { grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; }
+}
+
 /* ---------- Email signup ---------- */
 .signup {
   background-color: var(--navy);
@@ -1174,6 +1229,36 @@ h1, h2, h3, p { margin: 0; }
   color: var(--cream-muted);
   font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
 }
+
+.debate__ask {
+  margin-top: 14px;
+  color: var(--cream);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+}
+
+.debate__fine {
+  max-width: 62ch;
+  margin-top: 18px;
+  color: var(--cream-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.debate__more {
+  margin-top: 10px;
+  color: var(--cream-muted);
+  font-size: 0.9375rem;
+}
+
+.debate__more a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.debate__more a:hover { color: var(--orange-text); }
 
 /* ---------- Join the huddle (live social posts) ---------- */
 .huddle {
