@@ -2,12 +2,18 @@
 
 The Rundown is the weekly news block on fourthand312.com. It lives in `site/index.html`
 between `<!-- RUNDOWN:START -->` and `<!-- RUNDOWN:END -->`. Replace everything
-between those two markers each week. Touch nothing else on the page.
+between those two markers each week. Besides the blog teaser and the fan debate
+(see below), touch nothing else on the page.
 
 ## Schedule and approval
 
-- A draft is prepared every Tuesday morning (Central time), after Sunday's game
-  and Monday's press conferences.
+- A draft is prepared every Monday morning (Central time), right after the
+  weekend's game. If the Bears play on Monday night, it runs Tuesday morning.
+- Injury news is often not final on Monday morning. Say what is known, and let the
+  Wednesday Breakdown carry the official injury report.
+- The same Monday pull request also refreshes the blog teaser (with a new blog post
+  on the game just played) and the Featured Fan Debate. It never touches the
+  Breakdown block, which has its own Wednesday draft.
 - Every draft goes on its own branch named `rundown/YYYY-MM-DD` with a pull request
   into `main`. Netlify builds a preview link for the pull request.
 - Nothing merges into `main` until Jamel approves. Merging publishes the site.
@@ -84,7 +90,8 @@ Milestone, Standings.
 
 ## Before opening the pull request
 
-1. Only the lines between the markers changed (`git diff main -- site/index.html`).
+1. Only the Rundown block, the blog teaser and the fan debate changed on the homepage
+   (`git diff main -- site/index.html`).
 2. The page renders with no horizontal scroll at 390px and 1440px wide.
 3. Every link opens the right article.
 4. No em dashes anywhere in the block.
